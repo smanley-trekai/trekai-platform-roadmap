@@ -632,3 +632,17 @@ Current next step (2026-11-16): review Proposal 11, GitOps / SDLC, then consolid
 
 - Added file-tree examples on slides 32–34 after the skill overview. They show a shared catalog smoke test, a reusable personal ticket checklist and a Claude Code plugin that packages a CI review skill with an MCP connection. The guide now has 36 slides. Updated the rehearsal notes and linked the plugin source documentation.
 - Checked the three diagrams, slide menu, counters, notes, reveals and keyboard navigation in BrowserOS at 1440 and 375 px.
+
+## DevOps Terraform slide title — 2026-11-30
+
+- Renamed combined slide 6 and Monorepo slide 4 to “DevOps: Terraform change to Infrastructure” and updated the speaker notes. Verified the title fits on one line, the first point reveals, and Page Down advances in both decks.
+
+## AI agent guide PowerPoint edition — 2026-11-30
+
+- Saved the 36-slide [PowerPoint edition](ai-guide-roadmap/visuals/ai-agents-team-presentation.pptx) beside its HTML source. It includes editable text and tree labels, topic navigation, click-to-reveal points and per-slide rehearsal notes. The two discussion slides put the feedback for each option in the presenter notes.
+- Rendered all 36 slides in LibreOffice and checked the package, slide count, text, notes and reveal targets. The five links on the reference slide use paths relative to the presentation file.
+
+## Combined platform PowerPoint — 2026-11-30
+
+- Saved the [100-slide platform PowerPoint](presentation/trekai-platform-roadmap.pptx) in the presentation folder. The menu opens each of the eight platform sections and links to the separate AI guide PowerPoint. Each platform slide includes its rehearsal notes.
+- Matched the combined deck to all 98 slides from the eight numbered files plus the opening and menu. Rendered all 100 PowerPoint slides in LibreOffice and verified native text, table contents, notes, point reveals and navigation targets.

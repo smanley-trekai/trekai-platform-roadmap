@@ -51,7 +51,7 @@ Suppose a change needs both a cloud resource and new deployment settings. Today 
 
 Picture one pull request showing the infrastructure edit alongside the deployment configuration it affects. The folders would make that relationship visible. Each environment would still have its own state and permissions, and we’d keep code with different read-access rules in separate repositories.
 
-### [6 · DevOps: Terraform change to deployment](index.html#slide-6) · local 4
+### [6 · DevOps: Terraform change to Infrastructure](index.html#slide-6) · local 4
 
 Follow the diagram in two passes. Across the top, reviewers decide whether the code is ready to merge. Across the bottom, someone selects a target, inspects its final plan and authorizes that exact change. If the plan goes stale, we need a fresh plan and review before applying it.
 

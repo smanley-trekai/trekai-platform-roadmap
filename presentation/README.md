@@ -2,6 +2,8 @@
 
 Open [the combined presentation](index.html) in a browser. It contains eight platform topics in one self-contained HTML file, works offline and requires no installation. Its topic menu also links to the separate AI guide roadmap presentation.
 
+Open the [PowerPoint version](trekai-platform-roadmap.pptx) for all 100 platform slides with speaker notes. Select **Main topics** in Slide Show mode to return to the menu. Topic 09 links to the separate AI guide PowerPoint in the sibling folder.
+
 For rehearsal, open the [speaker notes](speaker-notes.md) alongside the slides for suggested wording, examples and discussion questions.
 
 Choose a topic to open it in a new tab. Use **Main topics** from any slide to return to the full menu in the current tab, or close the topic tab to resume in the original one. In the platform decks, **T** also opens the main menu. The numbered files below remain available as editable topic copies.
