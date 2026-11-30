@@ -7,7 +7,7 @@ These materials support team review and planning. A diagram or completed present
 ## Start here
 
 - Open [the combined presentation](presentation/index.html) in a browser. It contains 100 slides across eight platform topics and works offline without installation. Topic 09 in its menu opens the separate [AI guide roadmap presentation](ai-guide-roadmap/visuals/ai-agents-team-presentation.html).
-- Read [presentation instructions](presentation/README.md) for individual topic decks and keyboard controls. Use **T** to open the topic menu, **Space** or **Right Arrow** to reveal points, and **F** for fullscreen.
+- Read [presentation instructions](presentation/README.md) for individual topic decks and keyboard controls. Menu selections open in a new tab. Use **Main topics** to return from any slide. In the platform decks, use **T** to open the topic menu, **Space** or **Right Arrow** to reveal points, and **F** for fullscreen.
 - View [the Miro diagrams](https://miro.com/welcomeonboard/ZUkwd3ZSaXRHa2NnYlE5ZGlWUXdPdHNMa01hNE1NSjRLSm5ON0ZLRFo4TnlicDNLcytGejErTkEyYkNubnhkdCtOc3dzeStGSDB3Q3dBQ1prODhJMU8vYjQ2OVlTT3ZCSTB6SDJobDBVYXNvTVpPSEk3OHMvSkViTHd4RUczQ2lBd044SHFHaVlWYWk0d3NxeHNmeG9BPT0hdjE=?share_link_id=794227503994) using the supplied sharing link. The [direct board link](https://miro.com/app/board/uXjVEOGaQYU=/) and individual frame links in [progress.md](progress.md) provide navigation for accounts with access.
 - Review [the diagram design plan](diagram-design-plan.md) for proposal scope and visual conventions, and [the progress log](progress.md) for dated changes, verification and open questions. Later entries may supersede earlier status notes.
 

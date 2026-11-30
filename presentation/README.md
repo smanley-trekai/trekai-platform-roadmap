@@ -2,7 +2,9 @@
 
 Open [the combined presentation](index.html) in a browser. It contains eight platform topics in one self-contained HTML file, works offline and requires no installation. Its topic menu also links to the separate AI guide roadmap presentation.
 
-Use the Topics button or press **T** to jump to a topic. The numbered files below remain available as editable topic copies.
+For rehearsal, open the [speaker notes](speaker-notes.md) alongside the slides for suggested wording, examples and discussion questions.
+
+Choose a topic to open it in a new tab. Use **Main topics** from any slide to return to the full menu in the current tab, or close the topic tab to resume in the original one. In the platform decks, **T** also opens the main menu. The numbered files below remain available as editable topic copies.
 
 | Order | Presentation | Contents |
 | --- | --- | --- |
@@ -44,4 +46,4 @@ The 14-slide deck includes a proposed impact/urgency matrix, incident records an
 
 ## Combined presentation
 
-100 slides, including an opening slide, a topic menu and the eight platform topic sections. The first eight menu links jump within this deck; topic 09 opens `../ai-guide-roadmap/visuals/ai-agents-team-presentation.html` in a new tab. The combined deck remains self-contained. The AI guide roadmap link requires the sibling `ai-guide-roadmap/` folder to remain alongside `presentation/`.
+100 slides, including an opening slide, a topic menu and the eight platform topic sections. The first eight menu links open the corresponding section of this deck in a new tab; topic 09 opens `../ai-guide-roadmap/visuals/ai-agents-team-presentation.html` in a new tab. The combined deck remains self-contained. The AI guide roadmap link requires the sibling `ai-guide-roadmap/` folder to remain alongside `presentation/`.

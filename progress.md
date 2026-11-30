@@ -549,3 +549,49 @@ Current next step (2026-11-16): review Proposal 11, GitOps / SDLC, then consolid
 - Linked both guides from the [AI guide index](ai-guide-roadmap/README.md). These are supplementary learning resources; platform proposals, presentation slides, diagram scope, and live systems remain unchanged.
 - Documentation checks: verified local Markdown links and code-fence balance, and checked shell snippets for syntax. Git status could not run because the local Apple developer-tools path is broken (`xcrun` missing under `/Library/Developer/CommandLineTools`); recorded that prerequisite issue in the setup guide. No installation or developer-tools repair was attempted.
 - Open validation: perform the T3 first-run checklist on the intended host, including provider readiness, permission behavior, separate worktree paths, and any required Git hosting/remote access. Pricing, licensing, and popularity are dated research observations, not hands-on adoption evidence.
+
+## Presentation topic navigation — 2026-11-30
+
+- All nine entries on the main topics page open in a new tab. The first eight link to their sections in the combined deck. The ninth opens the AI guide.
+- Added a visible **Main topics** control across the combined deck, the eight standalone decks and the AI guide. It opens the fully revealed menu in the current tab. The AI guide’s **Guide slides** button opens its own slide picker.
+- Tested offline in BrowserOS. Clicked every topic, checked its destination and original tab, and returned to the full menu from each one. Verified slide advance, the guide slide picker, return navigation from slide 3 in every standalone deck, and toolbar fit at 320 pixels. Checked slide counts and menu targets.
+
+## Speaker rehearsal notes — 2026-11-30
+
+- Added [speaker notes](presentation/speaker-notes.md) with suggested spoken explanations, diagram cues, examples, transitions and questions for the 100-slide platform review. Topic 09 has a separate section for the 33-slide AI guide exercise.
+- Checked each slide title and destination, the local numbers against all eight standalone decks, the topic index and the evidence links. Linked the guide from the presentation README.
+
+## Terraform promotion slide typography — 2026-11-30
+
+- Set the action sequences to 22 px and removed the forced line breaks in the development, staging and production cards on combined slide 7 and Monorepo slide 5.
+- Verified all three sequences fit within their cards at 1440 px and 375 px browser widths in both decks. Inspected the rendered slides and checked progressive reveals and slide advance.
+
+## Hub/LMS migration slide headings — 2026-11-30
+
+- Set the four migration step headings to 26 px on combined slide 11 and Monorepo slide 9. Verified single-line fit at 1440 px and 375 px browser widths in both decks. Visually checked heading alignment and tested progressive reveals and slide advance.
+
+## Workflow heading fit across all topics — 2026-11-30
+
+- Reviewed all 100 combined slides, the eight standalone topic copies and the 33-slide AI guide. Adjusted heading sizes or removed forced breaks in 16 platform workflows. Aligned headings at the top of each row so different description lengths keep the same heading baseline.
+- Adjusted spacing in the AI guide’s opening sequence for narrow phones and widened the label column for its environment promotion steps on tablets.
+- Browser checks at 320, 375, 701 and 1440 px verified single-line fit and matching font sizes within each platform workflow group. Compared all 22 platform workflow slides with their standalone copies, checked the guide’s two action sequences, and visually inspected the revised layouts. Tested progressive reveals and slide advance in both copies of the affected platform workflows.
+
+## Hub/LMS migration card wording — 2026-11-30
+
+- Reworded the four steps on combined slide 11 and Monorepo slide 9. Each card has a one-line action heading and a three-line explanation, with phrases such as “API contracts” and “local development” kept together.
+- Verified line fit in both decks at 1440 px and 375 px, inspected the rendered slides and checked progressive reveals and slide advance.
+
+## Hub/LMS migration layout — 2026-11-30
+
+- Arranged the four migration steps in wide rectangular cards with steps 1 and 2 above steps 3 and 4. The descriptions use the width of each card and wrap naturally beneath the numbered headings.
+- Checked the rendered layout, text fit, footer clearance, progressive reveals and navigation in combined slide 11 and Monorepo slide 9 at desktop and phone widths.
+
+## Entra group design card — 2026-11-30
+
+- Replaced the run-together description with three short actions covering group naming, ownership and membership approval. Verified that each action fits on one line in combined slide 63 and topic 06 slide 4 at desktop and phone widths. Checked progressive reveals and slide advance.
+
+## Card description review — 2026-11-30
+
+- Reviewed card descriptions and callouts on all 100 platform slides and the 33-slide AI guide. Corrected awkward phrasing and line breaks on 13 platform slides and synchronized the corresponding topic copies.
+- Used the Hub/LMS two-by-two card layout on slides 20, 52, 84 and 97 for QA provisioning, incident response, documentation updates and security incident response. Steps 1–2 occupy the top row and 3–4 the bottom row.
+- Checked rendered text fit at 1440 and 375 px, compared the combined and standalone wording, and visually inspected both copies of the revised slides. All checked descriptions fit horizontally, and the intended lines in the edited cards fit without extra wraps. Verified progressive reveals and footer clearance on the revised slides.
