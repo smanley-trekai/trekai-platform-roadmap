@@ -51,13 +51,13 @@ Suppose a change needs both a cloud resource and new deployment settings. Today 
 
 Picture one pull request showing the infrastructure edit alongside the deployment configuration it affects. The folders would make that relationship visible. Each environment would still have its own state and permissions, and we’d keep code with different read-access rules in separate repositories.
 
-### [6 · DevOps: Terraform change to deployment](index.html#slide-6) · local 4
+### [6 · DevOps: Terraform change to Infrastructure](index.html#slide-6) · local 4
 
 Follow the diagram in two passes. Across the top, reviewers decide whether the code is ready to merge. Across the bottom, someone selects a target, inspects its final plan and authorizes that exact change. If the plan goes stale, we need a fresh plan and review before applying it.
 
 ### [7 · DevOps: promote a Terraform release](index.html#slide-7) · local 5
 
-What travels from development to staging is the tested code version. Staging has its own resources and settings, so we generate a staging plan and check what it would change there. A release tag tells us which code we chose. Promotion also needs a reviewed change to the next target.
+Follow the tested code version from development into an isolated QA environment. QA records its results before the version moves to staging. Staging has its own resources and settings, so we generate a staging plan and check what it would change there. A release tag tells us which code we chose. Promotion also needs a reviewed change to the next target.
 
 ### [8 · DevOps: how we get there](index.html#slide-8) · local 6
 
@@ -165,11 +165,11 @@ After merge, take the exact merged code and plan against the selected target’s
 
 ### [31 · Who approves what](index.html#slide-31) · local 6
 
-There are three decisions here. Can we merge the code? Can we apply this plan to this environment? Did the result meet the service requirement? The team still needs to assign those decisions and decide whether development qualifies for automatic apply.
+There are three decisions here. Can we merge the code? Can we apply this plan to this environment? Did the result meet the service requirement? During the proposed QA pilot, DevOps reviews the final QA plan. The team still needs to assign approval for each other target and decide whether development qualifies for automatic apply.
 
 ### [32 · Moving changes between environments](index.html#slide-32) · local 7
 
-Follow a version from development to production. Each target selects the tested version, supplies its own settings, and produces its own plan. That lets the production reviewer see production impact even when the code has already passed staging.
+After the change passes development tests, QA requests an isolated environment for the release identified in the manifest. QA runs the agreed tests and records the results. Once they pass, staging selects that tested version and generates its own plan. Production follows with its own plan, approval and checks.
 
 ### [33 · How we test the change](index.html#slide-33) · local 8
 
@@ -181,7 +181,7 @@ If apply fails halfway, first establish what actually changed. Prepare and revie
 
 ### [35 · Implementation plan](index.html#slide-35) · local 10
 
-I’d ask DevOps to walk through a real development change from review to verification. Use what we learn to pilot the new workflow, including a denied approval and a failed test. Staging and production can follow once each has its own rules.
+I’d ask DevOps to walk through a real development change from review to verification. Use what we learn to pilot the new workflow, including a denied approval and a failed test. Extend the pilot to QA, then staging and production, with a plan and approval rules for each target.
 
 ### [36 · Decisions needed from the team](index.html#slide-36) · local 11
 
@@ -215,7 +215,7 @@ Start at the build and follow the artifact. CI publishes it, a GitOps change sel
 
 ### [42 · Promoting the tested release](index.html#slide-42) · local 6
 
-With Trek Learning, we could promote the exact image that passed development tests and supply staging settings separately. QA would then know it was exercising the same build. We’d agree any additional TrekCAP/TrekFinder targets separately from its documented RD environment.
+With Trek Learning, QA could test the exact image built in development and record the result. Staging would deploy that same image with its own settings before production approval. We’d agree any additional TrekCAP/TrekFinder targets separately from its documented RD environment.
 
 ### [43 · Failures and recovery](index.html#slide-43) · local 7
 
@@ -477,7 +477,7 @@ Before we close, which gap should we verify first, who can confirm the evidence,
 
 ## 09 · AI guide roadmap
 
-*Use this section when you open topic 09. Its 33 slides have their own counter. On guide slides 20 and 26, let the audience choose an answer before discussing it.*
+*Use this section when you open topic 09. Its 36 slides have their own counter. On guide slides 20 and 26, let the audience choose an answer before discussing it.*
 
 ### [Guide 1 · AI agents in software development and cloud DevOps](../ai-guide-roadmap/visuals/ai-agents-team-presentation.html#slide-1)
 
@@ -569,7 +569,7 @@ Trace the handoff. The developer supplies a tested image digest, DevOps reviews 
 
 ### [Guide 23 · Follow one image across environments](../ai-guide-roadmap/visuals/ai-agents-team-presentation.html#slide-8)
 
-Hold the image digest constant as the release moves from development to staging. Settings and identities still differ between targets. Each target needs its own configuration review and a check that the running service behaves as expected.
+Follow the same image digest from development into QA. After the catalog tests pass there, promote it to staging and repeat the smoke test with staging data. Settings and identities still differ between targets. Each target needs its own configuration review and a check that the running service behaves as expected.
 
 ### [Guide 24 · Review the evidence and hand it off](../ai-guide-roadmap/visuals/ai-agents-team-presentation.html#stage-6)
 
@@ -603,11 +603,23 @@ Which part of this ticket actually recurred? Package a procedure after it has he
 
 If the team agrees to reuse the review procedure, store it where its intended users can discover it. Put the checks and references with the skill, then verify that a fresh client finds the right version. Keep personal experiments in personal scope.
 
-### [Guide 32 · Choose how the work starts and stops](../ai-guide-roadmap/visuals/ai-agents-team-presentation.html#autonomy)
+### [Guide 32 · A project skill lives with the code](../ai-guide-roadmap/visuals/ai-agents-team-presentation.html#project-skills)
+
+Imagine QA repeats this smoke test after every catalog change. Trace the tree from the repository down to SKILL.md. If the expected response changes, the team can review the reference and the check alongside the code.
+
+### [Guide 33 · A personal skill follows you across projects](../ai-guide-roadmap/visuals/ai-agents-team-presentation.html#personal-skills)
+
+Point to the tilde. Either branch starts at your home directory. The two branches show the location for each client. A teammate cloning the catalog repository would need a project copy to discover this checklist there.
+
+### [Guide 34 · A plugin can bundle a skill with tools](../ai-guide-roadmap/visuals/ai-agents-team-presentation.html#plugin-skills)
+
+Start with the skill file, then point to .mcp.json. The procedure explains what to compare, while the connection supplies the evidence. Show the manifest last to explain how these components travel together. This tree illustrates Claude Code plugin source. [Claude Code plugin documentation](https://code.claude.com/docs/en/plugins/overview)
+
+### [Guide 35 · Choose how the work starts and stops](../ai-guide-roadmap/visuals/ai-agents-team-presentation.html#autonomy)
 
 For an unfamiliar task, work interactively until the acceptance check is clear. For a scheduled or event-triggered task, agree what starts it, what stops it and who sees failures. Use a registered hook for a recurring check that belongs at a specific lifecycle event.
 
-### [Guide 33 · Team reference guides](../ai-guide-roadmap/visuals/ai-agents-team-presentation.html#slide-13)
+### [Guide 36 · Team reference guides](../ai-guide-roadmap/visuals/ai-agents-team-presentation.html#slide-13)
 
 Close by asking each person to name one bounded ticket they could try, what evidence would show success and who would review it. That gives them a reason to return to the field guide when they do the work.
 

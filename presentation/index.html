@@ -28,7 +28,7 @@
 .agenda-list li{padding-top:9px;padding-bottom:9px;font-size:31px;line-height:1.35}.agenda-list li::before{top:9px}.agenda-list a{color:var(--navy);text-decoration:underline;text-decoration-color:#b4c7dd;text-underline-offset:5px}.agenda-list a:hover{color:var(--blue)}.agenda-list a:focus-visible{outline:3px solid #72adf2;outline-offset:5px}
 
 /* Terraform diagrams retain the deck typography and slide canvas. */
-.tf-pipeline{margin-top:8px}.tf-row-label{font-size:23px;color:var(--gray);margin-bottom:13px}.tf-track{display:grid;grid-template-columns:repeat(5,1fr);gap:31px}.tf-stage{position:relative;min-height:167px;padding:18px 15px 15px;border:2px solid #a5bbd3;background:#f2f6fb}.tf-stage .step-no{font-size:19px;color:var(--blue);display:block;margin-bottom:10px}.tf-stage strong{display:block;font-size:22px;line-height:1.17;color:var(--navy);font-weight:600}.tf-stage p{font-size:22px;line-height:1.3;color:var(--gray);margin-top:10px}.tf-stage.next::after{content:'→';position:absolute;right:-29px;top:76px;font-size:29px;color:#7791ac}.tf-stage.gate{background:#faf3e8;border-color:#d5bb91}.tf-stage.release,.tf-stage.apply{background:#e5edf8;border-color:var(--blue)}.tf-wrap{height:69px;width:100%;display:block;overflow:visible}.tf-pipeline+.wide-note{font-size:26px;line-height:1.35;margin-top:23px}.tf-promotion{margin:8px 0 0}.tf-release-band{font-size:29px;color:var(--navy);border-left:5px solid var(--blue);padding:12px 22px;background:#edf3fa;margin-bottom:20px}.tf-env-track{display:flex;align-items:stretch}.tf-env{flex:1;border:2px solid #a5bbd3;background:#f2f6fb;padding:18px 22px}.tf-env h3{font-size:32px;margin-bottom:17px}.tf-env .tf-cycle{font-size:22px;white-space:nowrap;color:var(--navy);font-weight:600;line-height:1.4;margin-bottom:16px}.tf-env p{font-size:25px;line-height:1.35;color:var(--gray)}.tf-env.prod{background:#e5edf8;border-color:var(--blue)}.tf-promote-arrow{width:70px;flex:none;display:flex;align-items:center;justify-content:center;font-size:36px;color:#7791ac}.tf-promotion .two-text{gap:65px;margin-top:24px}.tf-promotion .two-text h3{font-size:29px}.tf-promotion .two-text p{font-size:26px}.tf-promotion+.wide-note{font-size:26px;line-height:1.35;margin-top:18px}
+.tf-pipeline{margin-top:8px}.tf-row-label{font-size:23px;color:var(--gray);margin-bottom:13px}.tf-track{display:grid;grid-template-columns:repeat(5,1fr);gap:31px}.tf-stage{position:relative;min-height:167px;padding:18px 15px 15px;border:2px solid #a5bbd3;background:#f2f6fb}.tf-stage .step-no{font-size:19px;color:var(--blue);display:block;margin-bottom:10px}.tf-stage strong{display:block;font-size:22px;line-height:1.17;color:var(--navy);font-weight:600}.tf-stage p{font-size:22px;line-height:1.3;color:var(--gray);margin-top:10px}.tf-stage.next::after{content:'→';position:absolute;right:-29px;top:76px;font-size:29px;color:#7791ac}.tf-stage.gate{background:#faf3e8;border-color:#d5bb91}.tf-stage.release,.tf-stage.apply{background:#e5edf8;border-color:var(--blue)}.tf-wrap{height:69px;width:100%;display:block;overflow:visible}.tf-pipeline+.wide-note{font-size:26px;line-height:1.35;margin-top:23px}.tf-promotion{margin:8px 0 0}.tf-release-band{font-size:29px;color:var(--navy);border-left:5px solid var(--blue);padding:12px 22px;background:#edf3fa;margin-bottom:20px}.tf-env-track{display:flex;align-items:stretch}.tf-env{flex:1;border:2px solid #a5bbd3;background:#f2f6fb;padding:18px 12px}.tf-env h3{font-size:32px;margin-bottom:17px}.tf-env .tf-cycle{font-size:18px;white-space:nowrap;color:var(--navy);font-weight:600;line-height:1.4;margin-bottom:16px}.tf-env p{font-size:25px;line-height:1.35;color:var(--gray)}.tf-env.prod{background:#e5edf8;border-color:var(--blue)}.tf-promote-arrow{width:36px;flex:none;display:flex;align-items:center;justify-content:center;font-size:36px;color:#7791ac}.tf-promotion .two-text{gap:65px;margin-top:24px}.tf-promotion .two-text h3{font-size:29px}.tf-promotion .two-text p{font-size:26px}.tf-promotion+.wide-note{font-size:26px;line-height:1.35;margin-top:18px}
 
 .controls .topics-button{display:inline-flex;align-items:center;white-space:nowrap;border:1px solid #74808d;border-radius:5px;color:inherit;background:transparent;font:inherit;padding:6px 9px;text-decoration:none;cursor:pointer}
 .controls .topics-button:hover,.controls .topics-button:focus-visible{background:#344050;color:white}
@@ -39,6 +39,8 @@
 .flow-wide .node strong{font-size:29px}
 .flow-wide .step-no,.flow-wide .node p{margin:0}
 .flow-wide .node p{grid-column:1/-1;text-wrap:pretty}
+.terraform-promotion{margin-bottom:18px}
+.terraform-promotion .connector,.release-promotion .connector{width:54px}
 </style>
 </head>
 <body>
@@ -92,18 +94,20 @@
     <div class="statement" data-build="5">Each environment keeps its own state, permissions and deployment rules.<br>Code that needs separate read access stays in a separate repository.</div>
   </div>
 </section>
-<section data-topic="01 Monorepo" class="slide" aria-labelledby="title6" data-title="DevOps: Terraform change to deployment"><h2 id="title6">DevOps: Terraform change to deployment</h2><div class="body"><div class="tf-pipeline" aria-label="Proposed Terraform flow from local changes to verified environment deployment"><div class="tf-row-label">Proposed: review the change and create a version</div><div class="tf-track"><div class="tf-stage  next" data-build="1"><span class="step-no">1</span><strong>Local changes</strong><p>Edit a feature branch.<br>Format and validate.</p></div><div class="tf-stage  next" data-build="2"><span class="step-no">2</span><strong>PR and checks</strong><p>Run checks.<br>Preview root changes.</p></div><div class="tf-stage gate next" data-build="3"><span class="step-no">3</span><strong>PR approval</strong><p>Review code, plans<br>and policy results.</p></div><div class="tf-stage  next" data-build="4"><span class="step-no">4</span><strong>Merge to main</strong><p>Merge approved code<br>after checks pass.</p></div><div class="tf-stage release " data-build="5"><span class="step-no">5</span><strong>Create a release</strong><p>Tag merged commit.<br>Record changed roots.</p></div></div><svg class="tf-wrap" viewBox="0 0 1416 69" aria-hidden="true" data-build="6"><path d="M1287 0 V24 H129 V61" fill="none" stroke="#7791ac" stroke-width="2.5"/><path d="M122 54 L129 63 L136 54" fill="none" stroke="#7791ac" stroke-width="2.5"/></svg><div class="tf-row-label">Deploy that version to one selected environment</div><div class="tf-track"><div class="tf-stage  next" data-build="6"><span class="step-no">6</span><strong>Select target</strong><p>Select release + root.<br>Use target settings.</p></div><div class="tf-stage  next" data-build="7"><span class="step-no">7</span><strong>Create final plan</strong><p>Use target inputs<br>and current state.</p></div><div class="tf-stage gate next" data-build="8"><span class="step-no">8</span><strong>Approve deployment</strong><p>Authorize this plan<br>for this environment.</p></div><div class="tf-stage apply next" data-build="9"><span class="step-no">9</span><strong>Apply the plan</strong><p>Apply the exact<br>authorized saved plan.</p></div><div class="tf-stage  " data-build="10"><span class="step-no">10</span><strong>Verify and record</strong><p>Test the result.<br>Record run details.</p></div></div></div><p class="wide-note" data-build="11">PR approval permits merging; deployment approval permits applying the final plan.<br>Stop and review a new plan after a failed check or invalidated plan.</p></div></section>
-<section data-topic="01 Monorepo" class="slide" aria-labelledby="title7" data-title="DevOps: promote a Terraform release"><h2 id="title7">DevOps: promote a Terraform release</h2><div class="body"><div class="tf-promotion" aria-label="Proposed Terraform configuration promotion through development, staging and production">
+<section data-topic="01 Monorepo" class="slide" aria-labelledby="title6" data-title="DevOps: Terraform change to Infrastructure"><h2 id="title6">DevOps: Terraform change to Infrastructure</h2><div class="body"><div class="tf-pipeline" aria-label="Proposed Terraform flow from local changes to verified environment deployment"><div class="tf-row-label">Proposed: review the change and create a version</div><div class="tf-track"><div class="tf-stage  next" data-build="1"><span class="step-no">1</span><strong>Local changes</strong><p>Edit a feature branch.<br>Format and validate.</p></div><div class="tf-stage  next" data-build="2"><span class="step-no">2</span><strong>PR and checks</strong><p>Run checks.<br>Preview root changes.</p></div><div class="tf-stage gate next" data-build="3"><span class="step-no">3</span><strong>PR approval</strong><p>Review code, plans<br>and policy results.</p></div><div class="tf-stage  next" data-build="4"><span class="step-no">4</span><strong>Merge to main</strong><p>Merge approved code<br>after checks pass.</p></div><div class="tf-stage release " data-build="5"><span class="step-no">5</span><strong>Create a release</strong><p>Tag merged commit.<br>Record changed roots.</p></div></div><svg class="tf-wrap" viewBox="0 0 1416 69" aria-hidden="true" data-build="6"><path d="M1287 0 V24 H129 V61" fill="none" stroke="#7791ac" stroke-width="2.5"/><path d="M122 54 L129 63 L136 54" fill="none" stroke="#7791ac" stroke-width="2.5"/></svg><div class="tf-row-label">Deploy that version to one selected environment</div><div class="tf-track"><div class="tf-stage  next" data-build="6"><span class="step-no">6</span><strong>Select target</strong><p>Select release + root.<br>Use target settings.</p></div><div class="tf-stage  next" data-build="7"><span class="step-no">7</span><strong>Create final plan</strong><p>Use target inputs<br>and current state.</p></div><div class="tf-stage gate next" data-build="8"><span class="step-no">8</span><strong>Approve deployment</strong><p>Authorize this plan<br>for this environment.</p></div><div class="tf-stage apply next" data-build="9"><span class="step-no">9</span><strong>Apply the plan</strong><p>Apply the exact<br>authorized saved plan.</p></div><div class="tf-stage  " data-build="10"><span class="step-no">10</span><strong>Verify and record</strong><p>Test the result.<br>Record run details.</p></div></div></div><p class="wide-note" data-build="11">PR approval permits merging; deployment approval permits applying the final plan.<br>Stop and review a new plan after a failed check or invalidated plan.</p></div></section>
+<section data-topic="01 Monorepo" class="slide" aria-labelledby="title7" data-title="DevOps: promote a Terraform release"><h2 id="title7">DevOps: promote a Terraform release</h2><div class="body"><div class="tf-promotion" aria-label="Proposed Terraform configuration promotion through development, QA, staging and production">
 <div class="tf-release-band" data-build="1">Promote tested code or module versions, with environment-specific configuration.</div>
 <div class="tf-env-track">
 <div class="tf-env" data-build="2"><h3>Development</h3><div class="tf-cycle">Plan → authorize → apply → verify</div><p>Run acceptance tests<br>on the infrastructure.</p></div>
 <div class="tf-promote-arrow" data-build="3" aria-hidden="true">→</div>
-<div class="tf-env" data-build="3"><h3>Staging</h3><div class="tf-cycle">Plan → approve → apply → verify</div><p>Check integrations<br>after development passes.</p></div>
+<div class="tf-env" data-build="3"><h3>QA</h3><div class="tf-cycle">Plan → approve → apply → verify</div><p>Test the selected version.<br>Record the results.</p></div>
 <div class="tf-promote-arrow" data-build="4" aria-hidden="true">→</div>
-<div class="tf-env prod" data-build="4"><h3>Production</h3><div class="tf-cycle">Plan → approve → apply → verify</div><p>Check service health<br>after staging passes.</p></div>
+<div class="tf-env" data-build="4"><h3>Staging</h3><div class="tf-cycle">Plan → approve → apply → verify</div><p>Check integrations<br>after QA tests pass.</p></div>
+<div class="tf-promote-arrow" data-build="5" aria-hidden="true">→</div>
+<div class="tf-env prod" data-build="5"><h3>Production</h3><div class="tf-cycle">Plan → approve → apply → verify</div><p>Check service health<br>after staging passes.</p></div>
 </div>
-<div class="two-text"><div data-build="5"><h3>Each target has its own plan</h3><p>Use each target’s root, inputs, state and identity.<br>Queue runs per state. Create a fresh plan per target.</p></div><div data-build="6"><h3>Promotion must be explicit</h3><p>Update the next environment’s configuration<br>or module reference through review.<br>A tag alone does not copy changes.</p></div></div>
-</div><p class="wide-note" data-build="7">A release tag is optional versioning; deployment still needs a plan.<br>Keep release references immutable. Record the exact commit and stop promotion on failure.</p></div></section>
+<div class="two-text"><div data-build="6"><h3>Each target has its own plan</h3><p>Use each target’s root, inputs, state and identity.<br>Queue runs per state. Create a fresh plan per target.</p></div><div data-build="7"><h3>Promotion must be explicit</h3><p>Update the next environment’s configuration<br>or module reference through review.<br>A tag alone does not copy changes.</p></div></div>
+</div><p class="wide-note" data-build="8">A release tag is optional versioning; deployment still needs a plan.<br>Keep release references immutable. Record the exact commit and stop promotion on failure.</p></div></section>
 <section data-topic="01 Monorepo" class="slide" aria-labelledby="title8" data-title="DevOps: how we get there">
   <h2 id="title8">DevOps: how we get there</h2>
   <div class="body">
@@ -157,6 +161,7 @@
   </div>
 </section>
 <section data-topic="01 Monorepo" class="slide" aria-labelledby="title11" data-title="Hub/LMS: how we get there">
+  <p class="slide-label" style="margin-bottom:8px">Topic 01 · Monorepo</p>
   <h2 id="title11">Hub/LMS: how we get there</h2>
   <div class="body">
     <div class="flow flow-wide" aria-label="Hub LMS monorepo migration steps">
@@ -288,7 +293,7 @@
       <div class="connector" data-build="4" aria-hidden="true">→</div>
       <div class="node final" data-build="4"><strong>Run apply separately</strong><p>The PR workflow<br>does not run apply.</p></div>
     </div>
-    <p class="detail" data-build="5">Automatic plans currently cover changes in development folders.<br>We need to extend coverage to staging, production and affected shared code.</p>
+    <p class="detail" data-build="5">Automatic plans currently cover changes in development folders.<br>Extend plan coverage to QA, staging, production and affected shared code.</p>
     <div class="statement" data-build="6"><strong>Plan</strong> shows what will change. <strong>Apply</strong> makes the change.</div>
   </div>
 </section>
@@ -349,22 +354,24 @@
         <tr data-build="3"><td>Test acceptance</td><td>The test results before the change moves to the next environment.</td><td>The person responsible for the service or its testing.</td></tr>
       </tbody>
     </table>
-    <p class="wide-note" data-build="4">Proposal: require final-plan approval for staging and production.<br>The team will decide whether development needs approval or can apply automatically.</p>
+    <p class="wide-note" data-build="4">In the QA pilot, DevOps reviews each final plan. Staging and production also require approval under this proposal.<br>The team still needs to decide whether development can apply automatically.</p>
   </div>
 </section>
 <section data-topic="03 Terraform deployment automation" class="slide" aria-labelledby="title32" data-title="Moving changes between environments">
   <h2 id="title32">Moving changes between environments</h2>
   <div class="body">
-    <div class="environment-flow" aria-label="Development, staging and production">
+    <div class="environment-flow terraform-promotion" aria-label="Development, QA, staging and production">
       <div class="environment" data-build="1"><div class="step-no">1</div><h3>Development</h3><p>Apply the change.<br>Run the agreed tests.</p></div>
       <div class="connector" data-build="2" aria-hidden="true">→</div>
-      <div class="environment" data-build="2"><div class="step-no">2</div><h3>Staging</h3><p>Plan for staging.<br>Approve, apply and test.</p></div>
+      <div class="environment" data-build="2"><div class="step-no">2</div><h3>QA</h3><p>Test the release in QA.<br>Record the results.</p></div>
       <div class="connector" data-build="3" aria-hidden="true">→</div>
-      <div class="environment" data-build="3"><div class="step-no">3</div><h3>Production</h3><p>Plan for production.<br>Approve, apply and test.</p></div>
+      <div class="environment" data-build="3"><div class="step-no">3</div><h3>Staging</h3><p>Plan for staging.<br>Approve, apply and test.</p></div>
+      <div class="connector" data-build="4" aria-hidden="true">→</div>
+      <div class="environment" data-build="4"><div class="step-no">4</div><h3>Production</h3><p>Plan for production.<br>Approve, apply and test.</p></div>
     </div>
-    <p class="lead" data-build="4">After tests pass, update the next environment to use the tested code<br>or shared module version. Generate a new plan for that environment.</p>
-    <p class="detail" data-build="5">Main holds the reviewed code. The Terraform folder, settings and state<br>determine which environment changes.</p>
-    <div class="statement" data-build="6">Every environment needs its own plan.<br>A development plan cannot be used for production.</div>
+    <p class="lead" data-build="5">After tests pass, update the next environment to use the tested code<br>or shared module version. Generate a new plan for that environment.</p>
+    <p class="detail" data-build="6">Main holds the reviewed code. The Terraform folder, settings and state<br>determine which environment changes.</p>
+    <div class="statement" data-build="7">Every environment needs its own plan.<br>A development plan cannot be used for production.</div>
   </div>
 </section>
 <section data-topic="03 Terraform deployment automation" class="slide" aria-labelledby="title33" data-title="How we test the change">
@@ -409,7 +416,7 @@
         <tr data-build="1"><td>1. Review the setup</td><td>DevOps checks the existing workflows,<br>permissions and current apply process.</td><td>We know what needs to change<br>and who owns each step.</td></tr>
         <tr data-build="2"><td>2. Agree the process</td><td>The team chooses the first development<br>scope, reviewers, approvals and tests.</td><td>Owners and approval rules<br>are clear.</td></tr>
         <tr data-build="3"><td>3. Build in development</td><td>DevOps adds the workflow.<br>The team tests successful changes,<br>blocked changes and failures.</td><td>Planning, approval, apply<br>and testing work as agreed.</td></tr>
-        <tr data-build="4"><td>4. Extend the workflow</td><td>Add staging, then production.<br>Give each its own plan, permissions<br>and approval rules.</td><td>The team accepts the process<br>for each environment.</td></tr>
+        <tr data-build="4"><td>4. Extend the workflow</td><td>Extend to QA, staging and production.<br>Give each its own plan, permissions<br>and approval rules.</td><td>The team accepts the process<br>for each environment.</td></tr>
       </tbody>
     </table>
     <p class="wide-note" data-build="5">Agree the scope and owners first. Set dates once the work is understood.</p>
@@ -422,7 +429,7 @@
       <li data-build="1">Which development infrastructure should we use for the first rollout?</li>
       <li data-build="2">Who reviews PRs, approves applies and accepts test results?</li>
       <li data-build="3">Should development apply automatically after merge,<br>or should someone approve it?</li>
-      <li data-build="4">Which tests must pass before we move to staging and production?</li>
+      <li data-build="4">Which tests must pass in development, QA and staging before each promotion?</li>
     </ol>
     <p class="end-note" data-build="5">Next step: agree the development rollout, assign owners and begin the setup review.</p>
   </div>
@@ -451,15 +458,17 @@
 </section>
 <section data-topic="04 GitOps standardization" class="slide" aria-labelledby="title42" data-title="Promoting the tested release">
 <h2 id="title42">Promoting the tested release</h2>
-<div class="body"><div class="environment-flow" aria-label="Proposed Trek Learning release promotion">
+<div class="body"><div class="environment-flow release-promotion" aria-label="Proposed Trek Learning release promotion">
       <div class="environment" data-build="1"><div class="step-no">1</div><h3>Development</h3><p>Deploy a candidate.<br>Run the agreed tests.<br>Record the result.</p></div>
       <div class="connector" data-build="2" aria-hidden="true">→</div>
-      <div class="environment" data-build="2"><div class="step-no">2</div><h3>Staging</h3><p>Use the same artifacts.<br>Review staging settings.<br>Deploy and verify.</p></div>
+      <div class="environment" data-build="2"><div class="step-no">2</div><h3>QA</h3><p>Use the same images.<br>Run the release tests.<br>Record the results.</p></div>
       <div class="connector" data-build="3" aria-hidden="true">→</div>
-      <div class="environment" data-build="3"><div class="step-no">3</div><h3>Production</h3><p>Use accepted artifacts.<br>Approve the release.<br>Verify and monitor.</p></div>
+      <div class="environment" data-build="3"><div class="step-no">3</div><h3>Staging</h3><p>Use the same artifacts.<br>Review staging settings.<br>Deploy and verify.</p></div>
+      <div class="connector" data-build="4" aria-hidden="true">→</div>
+      <div class="environment" data-build="4"><div class="step-no">4</div><h3>Production</h3><p>Use accepted artifacts.<br>Approve the release.<br>Verify and monitor.</p></div>
     </div>
-    <div class="statement" data-build="4">Build once and promote the tested images.<br>Separate environment settings from the build to make this possible.</div>
-    <p class="wide-note" data-build="5">Start with Trek Learning. Agree CAP targets separately from its current RD scope.<br>QA, demo and pilot instances follow their own lifecycle rules.</p></div>
+    <div class="statement" data-build="5">Build once and promote the tested images.<br>Separate environment settings from the build to make this possible.</div>
+    <p class="wide-note" data-build="6">Start with Trek Learning. Agree CAP targets separately from its current RD scope.<br>QA, demo and pilot instances follow their own lifecycle rules.</p></div>
 </section>
 <section data-topic="04 GitOps standardization" class="slide" aria-labelledby="title43" data-title="Failures and recovery">
 <h2 id="title43">Failures and recovery</h2>
@@ -467,7 +476,7 @@
 </section>
 <section data-topic="04 GitOps standardization" class="slide" aria-labelledby="title44" data-title="GitOps: how we get there">
 <h2 id="title44">GitOps: how we get there</h2>
-<div class="body"><table class="table rollout"><colgroup><col style="width:23%"><col style="width:43%"><col style="width:34%"></colgroup><thead><tr><th>Phase</th><th>Work to complete</th><th>Ready to continue when</th></tr></thead><tbody><tr data-build="1"><td>1. Map delivery</td><td>Review service workflows, GitOps paths,<br>manual steps and existing checks.</td><td>We know the release path<br>and owners for each scope.</td></tr><tr data-build="2"><td>2. Agree standards</td><td>Choose the layout, manifest, target<br>rules, approvals and recovery process.</td><td>Developers, QA and DevOps<br>agree the release process.</td></tr><tr data-build="3"><td>3. Prove one release</td><td>Use one service in development.<br>Test success, failure, drift and recovery.</td><td>The tested versions reach<br>the target and work.</td></tr><tr data-build="4"><td>4. Extend in stages</td><td>Add staging and production, then other<br>agreed services and CAP targets.</td><td>Each target passes its checks<br>before old steps are retired.</td></tr></tbody></table><p class="wide-note" data-build="5">Standardize the process while preserving service release and access boundaries.</p></div>
+<div class="body"><table class="table rollout"><colgroup><col style="width:23%"><col style="width:43%"><col style="width:34%"></colgroup><thead><tr><th>Phase</th><th>Work to complete</th><th>Ready to continue when</th></tr></thead><tbody><tr data-build="1"><td>1. Map delivery</td><td>Review service workflows, GitOps paths,<br>manual steps and existing checks.</td><td>We know the release path<br>and owners for each scope.</td></tr><tr data-build="2"><td>2. Agree standards</td><td>Choose the layout, manifest, target<br>rules, approvals and recovery process.</td><td>Developers, QA and DevOps<br>agree the release process.</td></tr><tr data-build="3"><td>3. Prove one release</td><td>Use one service in development.<br>Test success, failure, drift and recovery.</td><td>The tested versions reach<br>the target and work.</td></tr><tr data-build="4"><td>4. Extend in stages</td><td>Add QA, staging and production for Trek Learning.<br>Agree on additional services and CAP targets.</td><td>Each target passes its checks<br>before old steps are retired.</td></tr></tbody></table><p class="wide-note" data-build="5">Standardize the process while preserving service release and access boundaries.</p></div>
 </section>
 <section data-topic="04 GitOps standardization" class="slide" aria-labelledby="title45" data-title="GitOps: decisions for the team">
 <h2 id="title45">GitOps: decisions for the team</h2>
