@@ -29,6 +29,7 @@
 .controls .topics-button{display:inline-flex;align-items:center;white-space:nowrap;border:1px solid #74808d;border-radius:5px;color:inherit;background:transparent;font:inherit;padding:6px 9px;text-decoration:none;cursor:pointer}
 .controls .topics-button:hover,.controls .topics-button:focus-visible{background:#344050;color:white}
 @media(max-width:420px){.controls{gap:4px}}
+.release-promotion .connector{width:54px}
 </style>
 </head>
 <body>
@@ -59,15 +60,17 @@
 </section>
 <section class="slide" aria-labelledby="title6" data-title="Promoting the tested release">
 <h2 id="title6">Promoting the tested release</h2>
-<div class="body"><div class="environment-flow" aria-label="Proposed Trek Learning release promotion">
+<div class="body"><div class="environment-flow release-promotion" aria-label="Proposed Trek Learning release promotion">
       <div class="environment" data-build="1"><div class="step-no">1</div><h3>Development</h3><p>Deploy a candidate.<br>Run the agreed tests.<br>Record the result.</p></div>
       <div class="connector" data-build="2" aria-hidden="true">→</div>
-      <div class="environment" data-build="2"><div class="step-no">2</div><h3>Staging</h3><p>Use the same artifacts.<br>Review staging settings.<br>Deploy and verify.</p></div>
+      <div class="environment" data-build="2"><div class="step-no">2</div><h3>QA</h3><p>Use the same images.<br>Run the release tests.<br>Record the results.</p></div>
       <div class="connector" data-build="3" aria-hidden="true">→</div>
-      <div class="environment" data-build="3"><div class="step-no">3</div><h3>Production</h3><p>Use accepted artifacts.<br>Approve the release.<br>Verify and monitor.</p></div>
+      <div class="environment" data-build="3"><div class="step-no">3</div><h3>Staging</h3><p>Use the same artifacts.<br>Review staging settings.<br>Deploy and verify.</p></div>
+      <div class="connector" data-build="4" aria-hidden="true">→</div>
+      <div class="environment" data-build="4"><div class="step-no">4</div><h3>Production</h3><p>Use accepted artifacts.<br>Approve the release.<br>Verify and monitor.</p></div>
     </div>
-    <div class="statement" data-build="4">Build once and promote the tested images.<br>Separate environment settings from the build to make this possible.</div>
-    <p class="wide-note" data-build="5">Start with Trek Learning. Agree CAP targets separately from its current RD scope.<br>QA, demo and pilot instances follow their own lifecycle rules.</p></div>
+    <div class="statement" data-build="5">Build once and promote the tested images.<br>Separate environment settings from the build to make this possible.</div>
+    <p class="wide-note" data-build="6">Start with Trek Learning. Agree CAP targets separately from its current RD scope.<br>QA, demo and pilot instances follow their own lifecycle rules.</p></div>
 </section>
 <section class="slide" aria-labelledby="title7" data-title="Failures and recovery">
 <h2 id="title7">Failures and recovery</h2>
@@ -75,7 +78,7 @@
 </section>
 <section class="slide" aria-labelledby="title8" data-title="GitOps: how we get there">
 <h2 id="title8">GitOps: how we get there</h2>
-<div class="body"><table class="table rollout"><colgroup><col style="width:23%"><col style="width:43%"><col style="width:34%"></colgroup><thead><tr><th>Phase</th><th>Work to complete</th><th>Ready to continue when</th></tr></thead><tbody><tr data-build="1"><td>1. Map delivery</td><td>Review service workflows, GitOps paths,<br>manual steps and existing checks.</td><td>We know the release path<br>and owners for each scope.</td></tr><tr data-build="2"><td>2. Agree standards</td><td>Choose the layout, manifest, target<br>rules, approvals and recovery process.</td><td>Developers, QA and DevOps<br>agree the release process.</td></tr><tr data-build="3"><td>3. Prove one release</td><td>Use one service in development.<br>Test success, failure, drift and recovery.</td><td>The tested versions reach<br>the target and work.</td></tr><tr data-build="4"><td>4. Extend in stages</td><td>Add staging and production, then other<br>agreed services and CAP targets.</td><td>Each target passes its checks<br>before old steps are retired.</td></tr></tbody></table><p class="wide-note" data-build="5">Standardize the process while preserving service release and access boundaries.</p></div>
+<div class="body"><table class="table rollout"><colgroup><col style="width:23%"><col style="width:43%"><col style="width:34%"></colgroup><thead><tr><th>Phase</th><th>Work to complete</th><th>Ready to continue when</th></tr></thead><tbody><tr data-build="1"><td>1. Map delivery</td><td>Review service workflows, GitOps paths,<br>manual steps and existing checks.</td><td>We know the release path<br>and owners for each scope.</td></tr><tr data-build="2"><td>2. Agree standards</td><td>Choose the layout, manifest, target<br>rules, approvals and recovery process.</td><td>Developers, QA and DevOps<br>agree the release process.</td></tr><tr data-build="3"><td>3. Prove one release</td><td>Use one service in development.<br>Test success, failure, drift and recovery.</td><td>The tested versions reach<br>the target and work.</td></tr><tr data-build="4"><td>4. Extend in stages</td><td>Add QA, staging and production for Trek Learning.<br>Agree on additional services and CAP targets.</td><td>Each target passes its checks<br>before old steps are retired.</td></tr></tbody></table><p class="wide-note" data-build="5">Standardize the process while preserving service release and access boundaries.</p></div>
 </section>
 <section class="slide" aria-labelledby="title9" data-title="GitOps: decisions for the team">
 <h2 id="title9">GitOps: decisions for the team</h2>

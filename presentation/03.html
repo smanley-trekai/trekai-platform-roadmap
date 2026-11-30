@@ -22,6 +22,8 @@
 .controls .topics-button{display:inline-flex;align-items:center;white-space:nowrap;border:1px solid #74808d;border-radius:5px;color:inherit;background:transparent;font:inherit;padding:6px 9px;text-decoration:none;cursor:pointer}
 .controls .topics-button:hover,.controls .topics-button:focus-visible{background:#344050;color:white}
 @media(max-width:420px){.controls{gap:4px}}
+.terraform-promotion{margin-bottom:18px}
+.terraform-promotion .connector{width:54px}
 </style>
 </head>
 <body>
@@ -47,7 +49,7 @@
       <div class="connector" data-build="4" aria-hidden="true">→</div>
       <div class="node final" data-build="4"><strong>Run apply separately</strong><p>The PR workflow<br>does not run apply.</p></div>
     </div>
-    <p class="detail" data-build="5">Automatic plans currently cover changes in development folders.<br>We need to extend coverage to staging, production and affected shared code.</p>
+    <p class="detail" data-build="5">Automatic plans currently cover changes in development folders.<br>Extend plan coverage to QA, staging, production and affected shared code.</p>
     <div class="statement" data-build="6"><strong>Plan</strong> shows what will change. <strong>Apply</strong> makes the change.</div>
   </div>
 </section>
@@ -108,22 +110,24 @@
         <tr data-build="3"><td>Test acceptance</td><td>The test results before the change moves to the next environment.</td><td>The person responsible for the service or its testing.</td></tr>
       </tbody>
     </table>
-    <p class="wide-note" data-build="4">Proposal: require final-plan approval for staging and production.<br>The team will decide whether development needs approval or can apply automatically.</p>
+    <p class="wide-note" data-build="4">In the QA pilot, DevOps reviews each final plan. Staging and production also require approval under this proposal.<br>The team still needs to decide whether development can apply automatically.</p>
   </div>
 </section>
 <section class="slide" aria-labelledby="title7" data-title="Moving changes between environments">
   <h2 id="title7">Moving changes between environments</h2>
   <div class="body">
-    <div class="environment-flow" aria-label="Development, staging and production">
+    <div class="environment-flow terraform-promotion" aria-label="Development, QA, staging and production">
       <div class="environment" data-build="1"><div class="step-no">1</div><h3>Development</h3><p>Apply the change.<br>Run the agreed tests.</p></div>
       <div class="connector" data-build="2" aria-hidden="true">→</div>
-      <div class="environment" data-build="2"><div class="step-no">2</div><h3>Staging</h3><p>Plan for staging.<br>Approve, apply and test.</p></div>
+      <div class="environment" data-build="2"><div class="step-no">2</div><h3>QA</h3><p>Test the release in QA.<br>Record the results.</p></div>
       <div class="connector" data-build="3" aria-hidden="true">→</div>
-      <div class="environment" data-build="3"><div class="step-no">3</div><h3>Production</h3><p>Plan for production.<br>Approve, apply and test.</p></div>
+      <div class="environment" data-build="3"><div class="step-no">3</div><h3>Staging</h3><p>Plan for staging.<br>Approve, apply and test.</p></div>
+      <div class="connector" data-build="4" aria-hidden="true">→</div>
+      <div class="environment" data-build="4"><div class="step-no">4</div><h3>Production</h3><p>Plan for production.<br>Approve, apply and test.</p></div>
     </div>
-    <p class="lead" data-build="4">After tests pass, update the next environment to use the tested code<br>or shared module version. Generate a new plan for that environment.</p>
-    <p class="detail" data-build="5">Main holds the reviewed code. The Terraform folder, settings and state<br>determine which environment changes.</p>
-    <div class="statement" data-build="6">Every environment needs its own plan.<br>A development plan cannot be used for production.</div>
+    <p class="lead" data-build="5">After tests pass, update the next environment to use the tested code<br>or shared module version. Generate a new plan for that environment.</p>
+    <p class="detail" data-build="6">Main holds the reviewed code. The Terraform folder, settings and state<br>determine which environment changes.</p>
+    <div class="statement" data-build="7">Every environment needs its own plan.<br>A development plan cannot be used for production.</div>
   </div>
 </section>
 <section class="slide" aria-labelledby="title8" data-title="How we test the change">
@@ -168,7 +172,7 @@
         <tr data-build="1"><td>1. Review the setup</td><td>DevOps checks the existing workflows,<br>permissions and current apply process.</td><td>We know what needs to change<br>and who owns each step.</td></tr>
         <tr data-build="2"><td>2. Agree the process</td><td>The team chooses the first development<br>scope, reviewers, approvals and tests.</td><td>Owners and approval rules<br>are clear.</td></tr>
         <tr data-build="3"><td>3. Build in development</td><td>DevOps adds the workflow.<br>The team tests successful changes,<br>blocked changes and failures.</td><td>Planning, approval, apply<br>and testing work as agreed.</td></tr>
-        <tr data-build="4"><td>4. Extend the workflow</td><td>Add staging, then production.<br>Give each its own plan, permissions<br>and approval rules.</td><td>The team accepts the process<br>for each environment.</td></tr>
+        <tr data-build="4"><td>4. Extend the workflow</td><td>Extend to QA, staging and production.<br>Give each its own plan, permissions<br>and approval rules.</td><td>The team accepts the process<br>for each environment.</td></tr>
       </tbody>
     </table>
     <p class="wide-note" data-build="5">Agree the scope and owners first. Set dates once the work is understood.</p>
@@ -181,7 +185,7 @@
       <li data-build="1">Which development infrastructure should we use for the first rollout?</li>
       <li data-build="2">Who reviews PRs, approves applies and accepts test results?</li>
       <li data-build="3">Should development apply automatically after merge,<br>or should someone approve it?</li>
-      <li data-build="4">Which tests must pass before we move to staging and production?</li>
+      <li data-build="4">Which tests must pass in development, QA and staging before each promotion?</li>
     </ol>
     <p class="end-note" data-build="5">Next step: agree the development rollout, assign owners and begin the setup review.</p>
   </div>

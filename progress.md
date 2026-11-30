@@ -595,3 +595,40 @@ Current next step (2026-11-16): review Proposal 11, GitOps / SDLC, then consolid
 - Reviewed card descriptions and callouts on all 100 platform slides and the 33-slide AI guide. Corrected awkward phrasing and line breaks on 13 platform slides and synchronized the corresponding topic copies.
 - Used the Hub/LMS two-by-two card layout on slides 20, 52, 84 and 97 for QA provisioning, incident response, documentation updates and security incident response. Steps 1–2 occupy the top row and 3–4 the bottom row.
 - Checked rendered text fit at 1440 and 375 px, compared the combined and standalone wording, and visually inspected both copies of the revised slides. All checked descriptions fit horizontally, and the intended lines in the edited cards fit without extra wraps. Verified progressive reveals and footer clearance on the revised slides.
+
+## QA in the environment promotion sequence — 2026-11-30
+
+- Added QA between development and staging on combined slide 32 and Terraform topic slide 7. The proposed QA step tests the selected release and records the results before staging. Updated the speaker notes and design plan to connect that step to the isolated environment in topic 02.
+- Checked the four environment labels, text fit, progressive reveals and slide advance in both decks at desktop and phone widths.
+
+## QA across environment and promotion slides — 2026-11-30
+
+- Reviewed the eight platform topics and the supplementary AI guide. Added the proposed QA target to the Terraform release diagram (slide 7), plan coverage, approvals, rollout and acceptance questions (27, 31, 35–36), and GitOps promotion and rollout (42, 44). The AI guide now follows the same image digest through isolated QA before staging on guide slide 23. Updated the corresponding topic decks, rehearsal notes and design plan.
+- Current-state inventories, observed monitoring coverage and the documented TrekCAP/TrekFinder RD scope retain their evidence-based descriptions. Browser checks covered text fit and progressive reveals on every edited slide at 1440 and 375 px. Visually inspected the combined, standalone and AI guide versions.
+
+## AI guide description numbering — 2026-11-30
+
+- Removed the 01–24 prefixes from the AI team presentation’s description headings and the corresponding ranges from the stage index. Reworded the two practice prompts and their presenter notes to refer directly to the task.
+- Verified all 24 labels, seven stage links, point reveals and presenter notes in BrowserOS at 1440 and 375 px.
+
+## Hub/LMS slide topic label — 2026-11-30
+
+- Added “Topic 01 · Monorepo” above the Hub/LMS migration title on combined slide 11 and standalone slide 9. Verified the label appears before the first reveal and checked the two-row layout and navigation in both decks at desktop and phone widths.
+
+## Team reference guide links — 2026-11-30
+
+- Updated all five links on the AI presentation’s final slide to open in new tabs. Clicked each link in BrowserOS and verified its local destination and that the original tab stayed on Team reference guides.
+
+## AI guide topic overview — 2026-11-30
+
+- Updated slide 2, “How to work through a ticket with an agent,” with the seven requested topic titles in order. Verified each title and stage destination in BrowserOS at desktop and phone widths.
+
+## File trees in the AI agent guide — 2026-11-30
+
+- Replaced the folder lists on guide slides 9 and 28 with embedded, offline file-tree images. The first shows where shared and module instructions live. The second follows the task index to the example OPS-142 handoff.
+- Checked both slides in BrowserOS at 1440 and 375 px, including filename fit, progressive reveals and keyboard navigation.
+
+## Project skills, personal skills and plugins in the AI guide — 2026-11-30
+
+- Added file-tree examples on slides 32–34 after the skill overview. They show a shared catalog smoke test, a reusable personal ticket checklist and a Claude Code plugin that packages a CI review skill with an MCP connection. The guide now has 36 slides. Updated the rehearsal notes and linked the plugin source documentation.
+- Checked the three diagrams, slide menu, counters, notes, reveals and keyboard navigation in BrowserOS at 1440 and 375 px.
